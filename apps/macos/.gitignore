@@ -12,7 +12,7 @@ xcuserdata/
 .swiftpm/
 .DS_Store
 
-# Signature propre au poste (certificat Djoko-cli Code Signing) : voir Signature.xcconfig
+# Signature propre au poste (le Developer ID et l'equipe de Djoko) : voir Signature.xcconfig
 Local.xcconfig
 
 # Genere par xcodegen depuis project.yml (info:)

@@ -6,6 +6,24 @@ takes from it the notes of the GitHub release and those of the update window.
 Amaran Compagnon : une section par version publiée, en anglais puis en français. `apps/macos/Outils/publier.sh` en
 tire les notes de la version publiée sur GitHub et celles de la fenêtre de mise à jour.
 
+## 1.0.1
+
+**English**
+
+- Signed with an Apple Developer ID and notarized by Apple: a fresh download opens without going through
+  System Settings, Privacy & Security, "Open Anyway".
+- Updating from 1.0.0: at the first launch of 1.0.1, macOS says the app differs from the versions opened before
+  and asks whether to open it; choose "Open Anyway". Only once: the keys in the keychain, the amaran Desktop
+  folder and the settings are kept.
+
+**Français**
+
+- Signée par un Developer ID d'Apple et notarisée par Apple : une app fraîchement téléchargée s'ouvre sans passer
+  par Réglages Système, Confidentialité et sécurité, « Ouvrir quand même ».
+- Depuis la 1.0.0 : au premier lancement de la 1.0.1, macOS dit que l'app diffère des versions ouvertes jusque-là
+  et demande s'il faut l'ouvrir ; choisir « Ouvrir quand même ». Une seule fois : les clés du trousseau, le dossier
+  d'amaran Desktop et les réglages sont gardés.
+
 ## 1.0.0
 
 **English**

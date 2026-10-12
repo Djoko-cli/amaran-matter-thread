@@ -65,7 +65,8 @@ toucherait pas le flux.
 **Le certificat auto-signé commun à toutes les apps de Djoko**,
 `Djoko-cli Code Signing` (valide 10 ans), déjà dans le trousseau de Djoko avec
 la clé Ed25519 : on le réutilise, on n'en crée pas d'autre. Ni le nom de Djoko,
-ni son adresse, ni son équipe Apple dans le binaire publié.
+ni son adresse, ni son équipe Apple dans le binaire publié (jusqu'à la 1.0.0 ;
+depuis la 1.0.1, voir l'amendement plus bas).
 
 - **Pourquoi :** l'exigence de signature (« designated requirement ») d'une app
   signée ainsi porte sur ce certificat, qui ne change pas d'une version à
@@ -104,6 +105,46 @@ ni son adresse, ni son équipe Apple dans le binaire publié.
   Desktop ; ensuite plus rien.
 
 La répétition (5) vérifie ces points avant toute publication.
+
+**Amendement du 12/10/2026 : Developer ID et notarisation, depuis la 1.0.1.**
+Djoko a pris un compte Apple Developer payant (individuel) et décidé que son nom
+légal, que porte le certificat d'un compte individuel, figure dans la signature
+des versions publiées, et nulle part ailleurs.
+- **Signature :** le certificat « Developer ID Application » de Djoko (profil
+  G2), trouvé dans le trousseau par ce préfixe : son nom complet n'est écrit
+  ni dans le dépôt, ni dans ce qu'affiche `publication.py`, qui masque le nom et
+  l'équipe (exigence de signature, erreurs de `codesign`, `spctl` ou
+  `notarytool`). Le nom et l'équipe sont dans la signature publiée : le
+  certificat, l'exigence (`leaf[subject.OU]`), le `CodeResources` du code
+  imbriqué. Les journaux de xcodebuild d'une compilation de travail signée par
+  le Developer ID portent le nom complet (« Signing Identity ») : ils restent
+  locaux. `publication.py` vérifie le sujet (UID et
+  OU = l'équipe du CN, O, C, rien d'autre) et l'émetteur (l'autorité Developer ID
+  d'Apple). Notarisation (`notarytool`, profil `djoko-notarisation` du
+  trousseau), agrafe et `spctl` ; Developer ID et notarisation vont ensemble.
+  `publier.sh` les prend par défaut.
+- **Gardes du `.dmg` :** la garde des chemins personnels et le contrôle
+  d'anonymisation lisent une copie du contenu dont chaque code a perdu sa
+  signature (`codesign --remove-signature`, sur la copie) ; le reste reste
+  contrôlé, les droits de l'app (dans la signature) le sont à part, et un code
+  dont la signature ne se retire pas est refusé. Après la signature, `codesign
+  -R` vérifie la chaîne (ancrage Apple, intermédiaire et feuille Developer ID).
+- **Le cliquet :** hors répétition, `publier.sh` refuse toute autre signature
+  que le Developer ID notarisé : une version publiée ne revient jamais au
+  certificat auto-signé.
+- **La validation des bibliothèques** n'est plus levée : avec une équipe, le
+  runtime renforcé charge les cadres de l'app.
+- **Les compilations de travail** passent au même Developer ID (`Local.xcconfig` :
+  `CODE_SIGN_IDENTITY = Developer ID Application`, l'équipe, runtime renforcé).
+- **Le passage de la 1.0.0 à la 1.0.1** (répétition du 12/10, sous un identifiant
+  et des services de trousseau à part) : Sparkle accepte le changement de
+  certificat (même clé Ed25519), un `.dmg` mal signé reste refusé ; la clé du
+  trousseau et le signet sont relus sans rien demander. macOS montre une seule
+  fois « L'app diffère des versions précédemment ouvertes… » (protection des
+  données d'app) : « Ouvrir quand même » garde tout. Les notes de la 1.0.1 le
+  disent.
+- **Halo Compagnon et Maillage Thread** suivent le même chemin : `publication.py`
+  leur est commun à l'octet.
 
 ## 3. Thread Route
 
@@ -184,9 +225,14 @@ nouveauté ne change rien.
 
 ## 7. Limites
 
-- **La première installation** passe par Gatekeeper.
-- **Le certificat** est valable 10 ans ; le renouveler change l'identité : une
-  fois de plus, macOS redemandera l'accès au trousseau. Ne jamais perdre à la
+- **La première installation** passe par Gatekeeper : jusqu'à la 1.0.0, avec
+  « Ouvrir quand même » ; depuis la 1.0.1, notarisée, avec la seule question
+  habituelle d'une app téléchargée.
+- **Le certificat** auto-signé (jusqu'à la 1.0.0) était valable 10 ans. Le
+  Developer ID (depuis la 1.0.1) vaut 5 ans (profil G2) ; l'exigence d'un
+  Developer ID porte sur l'équipe, pas sur le certificat : le renouveler garde
+  le trousseau, le signet et le conteneur. Garder une seule identité Developer
+  ID Application dans le trousseau. Ne jamais perdre à la
   fois la clé Ed25519 et le certificat : Sparkle accepte de changer l'un des
   deux, pas les deux en même temps.
 - **Une copie déjà installée par quelqu'un d'autre** ne se met à jour qu'à

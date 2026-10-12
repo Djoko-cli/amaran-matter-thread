@@ -8,19 +8,20 @@ L'app macOS du pont amaran : supervision, commandes et console, par l'USB ou par
 [release](https://github.com/Djoko-cli/amaran-matter-thread/releases) (`compagnon-vX.Y.Z`), open it, and drag
 **Amaran Compagnon** onto **Applications**. macOS 15 or later.
 
-- **First launch (Gatekeeper).** The app is signed with a self-signed certificate, `Djoko-cli Code Signing`, not
-  with an Apple Developer ID, and isn't notarized. macOS refuses to open it the first time: in System Settings,
-  Privacy & Security, click "Open Anyway" next to Amaran Compagnon, then confirm with your password (since macOS
-  15, a right-click no longer does it). Only once.
+- **First launch (Gatekeeper).** Since 1.0.1, the app is signed with an Apple Developer ID and notarized by
+  Apple: macOS opens it after the usual question for an app downloaded from the internet. (1.0.0 was signed with a
+  self-signed certificate: macOS refused to open it until "Open Anyway" in System Settings, Privacy & Security.)
 - **Automatic updates** (Sparkle 2). The app checks for a new version at launch and then every 24 hours,
   downloads it, checks its Ed25519 signature, and installs it when the app quits, or right away with "Install and
   Relaunch". An update installed this way doesn't go back through Gatekeeper: the signature takes its place.
   "Check for Updates…" is in the Amaran Compagnon menu; Settings, General, "Updates", has "Check for updates
   automatically" and "Install updates automatically", both on by default.
-- **Keychain and amaran Desktop folder.** Every published version is signed by the same certificate: an update
-  keeps access to the copy of the Bluetooth Mesh keys and to the bridges' network keys in the keychain, and to
-  the amaran Desktop folder chosen once. macOS asks again only when switching from a build signed differently
-  (an ad hoc build, or one signed with an Apple team) to a published version: "Always Allow".
+- **Keychain and amaran Desktop folder.** Every published version since 1.0.1 is signed by the same Developer
+  ID: an update keeps access to the copy of the Bluetooth Mesh keys and to the bridges' network keys in the
+  keychain, and to the amaran Desktop folder chosen once. **Updating from 1.0.0**, signed otherwise: at the first
+  launch of 1.0.1, macOS says the app differs from the versions opened before and asks whether to open it; choose
+  "Open Anyway". Only once, and the keychain, the folder and the settings are kept. macOS also asks again when
+  switching from a build signed differently (an ad hoc build) to a published version: "Always Allow".
 - **Thread Route.** The network source needs the Mac's route to the Thread network, which Thread Route keeps. It
   lives in the Halo bridge repository and installs from a copy of it:
   `sh tools/macos/thread-route/installer.sh` (administrator password). Settings, General, shows its status;
@@ -30,19 +31,22 @@ L'app macOS du pont amaran : supervision, commandes et console, par l'USB ou par
 [version publiée](https://github.com/Djoko-cli/amaran-matter-thread/releases) d'Amaran Compagnon (`compagnon-vX.Y.Z`),
 l'ouvrir, et glisser **Amaran Compagnon** sur **Applications**. macOS 15 ou plus.
 
-- **Première ouverture (Gatekeeper).** L'app est signée par un certificat auto-signé, `Djoko-cli Code Signing`,
-  sans Developer ID d'Apple ni notarisation. macOS refuse de l'ouvrir la première fois : dans Réglages Système,
-  Confidentialité et sécurité, cliquer « Ouvrir quand même » en face d'Amaran Compagnon, puis confirmer avec son
-  mot de passe (depuis macOS 15, le clic droit ne suffit plus). Une seule fois.
+- **Première ouverture (Gatekeeper).** Depuis la 1.0.1, l'app est signée par un Developer ID d'Apple et
+  notarisée par Apple : macOS l'ouvre après la question habituelle pour une app téléchargée sur Internet. (La 1.0.0
+  était signée par un certificat auto-signé : macOS refusait de l'ouvrir avant « Ouvrir quand même », dans Réglages
+  Système, Confidentialité et sécurité.)
 - **Mises à jour automatiques** (Sparkle 2). L'app recherche une nouvelle version au démarrage puis toutes les
   24 heures, la télécharge, vérifie sa signature Ed25519, et l'installe quand l'app se ferme, ou tout de suite par
   « Installer et relancer ». Une mise à jour installée ainsi ne repasse pas par Gatekeeper : la signature en tient
   lieu. « Rechercher les mises à jour… » est dans le menu Amaran Compagnon ; Réglages, Général, « Mises à jour »,
   porte « Rechercher automatiquement » et « Installer automatiquement », cochés par défaut.
-- **Trousseau et dossier d'amaran Desktop.** Toutes les versions publiées sont signées par le même certificat :
-  une mise à jour garde l'accès à la copie des clés du Bluetooth Mesh et aux clés réseau des ponts, dans le
-  trousseau, et au dossier d'amaran Desktop choisi une fois. macOS ne redemande qu'au passage d'une compilation
-  signée autrement (ad hoc, ou par une équipe Apple) à une version publiée : « Toujours autoriser ».
+- **Trousseau et dossier d'amaran Desktop.** Toutes les versions publiées depuis la 1.0.1 sont signées par le même
+  Developer ID : une mise à jour garde l'accès à la copie des clés du Bluetooth Mesh et aux clés réseau des ponts,
+  dans le trousseau, et au dossier d'amaran Desktop choisi une fois. **Depuis la 1.0.0**, signée autrement : au
+  premier lancement de la 1.0.1, macOS dit que l'app diffère des versions ouvertes jusque-là et demande s'il faut
+  l'ouvrir ; choisir « Ouvrir quand même ». Une seule fois, et le trousseau, le dossier et les réglages sont gardés.
+  macOS redemande aussi au passage d'une compilation signée autrement (ad hoc) à une version publiée : « Toujours
+  autoriser ».
 - **Thread Route.** La source réseau demande la route du Mac vers le réseau Thread, que garde Thread Route. Il vit
   dans le dépôt du pont Halo et s'installe depuis une copie de ce dépôt :
   `sh tools/macos/thread-route/installer.sh` (mot de passe administrateur). Réglages, Général, montre son état ;
@@ -102,14 +106,15 @@ Le menu Source de la barre latérale propose, en plus des ports série, les pont
 
 ## Signature
 
-Par défaut, l'app est signée ad hoc : le dépôt compile partout, sans compte Apple. Mais une app ad hoc perd l'accès au trousseau, et au dossier d'amaran Desktop autorisé, à chaque compilation. Les versions publiées sont signées par le certificat auto-signé `Djoko-cli Code Signing` (`Outils/publier.sh`). Pour que le trousseau et le dossier tiennent d'une compilation à l'autre, et soient partagés avec la version installée, signer les compilations de travail avec le même certificat : créer `Local.xcconfig` (ignoré par git) à côté de `Signature.xcconfig` :
+Par défaut, l'app est signée ad hoc : le dépôt compile partout, sans compte Apple. Mais une app ad hoc perd l'accès au trousseau, et au dossier d'amaran Desktop autorisé, à chaque compilation. Les versions publiées sont signées par le Developer ID de Djoko et notarisées (`Outils/publier.sh`, depuis la 1.0.1 ; la 1.0.0 l'était par le certificat auto-signé `Djoko-cli Code Signing`). Pour que le trousseau et le dossier tiennent d'une compilation à l'autre, et soient partagés avec la version installée, signer les compilations de travail avec le même Developer ID : créer `Local.xcconfig` (ignoré par git) à côté de `Signature.xcconfig` :
 
 ```
-CODE_SIGN_IDENTITY = Djoko-cli Code Signing
-DEVELOPMENT_TEAM =
+CODE_SIGN_IDENTITY = Developer ID Application
+DEVELOPMENT_TEAM = <équipe, 10 caractères>
+ENABLE_HARDENED_RUNTIME = YES
 ```
 
-Au premier codesign, macOS demande l'accès à la clé du certificat : « Toujours autoriser ». Le runtime renforcé reste coupé pour les compilations de travail (sans équipe, la validation des bibliothèques refuserait `AmaranProtocole.framework` et Sparkle) ; les versions publiées l'ont, avec la levée de cette validation pour l'app seule.
+L'équipe (le champ OU du certificat, seul affiché) : `security find-certificate -c "Developer ID Application" -p | openssl x509 -noout -subject -nameopt RFC2253 | sed -E 's/.*OU=([A-Z0-9]{10}).*/\1/'`. Une seule identité Developer ID Application doit être dans le trousseau : après un renouvellement, supprimer l'ancienne (sinon `publier.sh` refuse). Signées par le Developer ID, les compilations écrivent le nom complet du certificat dans le journal de xcodebuild (« Signing Identity ») : ces journaux restent locaux, ne jamais les recopier dans le dépôt. Au premier codesign, macOS demande l'accès à la clé du certificat : « Toujours autoriser ». Avec une équipe, le runtime renforcé charge `AmaranProtocole.framework` et Sparkle sans lever la validation des bibliothèques.
 
 ## Icône
 
