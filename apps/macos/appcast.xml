@@ -3,6 +3,20 @@
   <channel>
     <title>Amaran Compagnon</title>
     <item>
+      <title>1.0.1</title>
+      <pubDate>Mon, 12 Oct 2026 14:47:23 +0000</pubDate>
+      <sparkle:version>163</sparkle:version>
+      <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+<p><strong>English</strong></p>
+<ul><li>Signed with an Apple Developer ID and notarized by Apple: a fresh download opens without going through System Settings, Privacy &amp; Security, "Open Anyway".</li><li>Updating from 1.0.0: at the first launch of 1.0.1, macOS says the app differs from the versions opened before and asks whether to open it; choose "Open Anyway". Only once: the keys in the keychain, the amaran Desktop folder and the settings are kept.</li></ul>
+<p><strong>Français</strong></p>
+<ul><li>Signée par un Developer ID d'Apple et notarisée par Apple : une app fraîchement téléchargée s'ouvre sans passer par Réglages Système, Confidentialité et sécurité, « Ouvrir quand même ».</li><li>Depuis la 1.0.0 : au premier lancement de la 1.0.1, macOS dit que l'app diffère des versions ouvertes jusque-là et demande s'il faut l'ouvrir ; choisir « Ouvrir quand même ». Une seule fois : les clés du trousseau, le dossier d'amaran Desktop et les réglages sont gardés.</li></ul>
+]]></description>
+      <enclosure url="https://github.com/Djoko-cli/amaran-matter-thread/releases/download/compagnon-v1.0.1/Amaran-Compagnon-1.0.1.dmg" length="4473590" type="application/octet-stream" sparkle:edSignature="rBOi4jL+kXwnIA7MqZqrHwuXsbKzRRiaXpLbVUaPDfksoZvDAG+BmwgpNMChvSamKMNeuYpsSFcB/CTI1uEDCA=="/>
+    </item>
+    <item>
       <title>1.0.0</title>
       <pubDate>Wed, 07 Oct 2026 22:27:45 +0000</pubDate>
       <sparkle:version>157</sparkle:version>
