@@ -114,7 +114,7 @@ DEVELOPMENT_TEAM = <équipe, 10 caractères>
 ENABLE_HARDENED_RUNTIME = YES
 ```
 
-L'équipe (le champ OU du certificat, seul affiché) : `security find-certificate -c "Developer ID Application" -p | openssl x509 -noout -subject -nameopt RFC2253 | sed -E 's/.*OU=([A-Z0-9]{10}).*/\1/'`. Une seule identité Developer ID Application doit être dans le trousseau : après un renouvellement, supprimer l'ancienne (sinon `publier.sh` refuse). Signées par le Developer ID, les compilations écrivent le nom complet du certificat dans le journal de xcodebuild (« Signing Identity ») : ces journaux restent locaux, ne jamais les recopier dans le dépôt. Au premier codesign, macOS demande l'accès à la clé du certificat : « Toujours autoriser ». Avec une équipe, le runtime renforcé charge `AmaranProtocole.framework` et Sparkle sans lever la validation des bibliothèques.
+L'équipe (le champ OU du certificat, seul affiché) : `security find-certificate -c "Developer ID Application" -p | openssl x509 -noout -subject -nameopt RFC2253 | sed -nE 's/.*OU=([A-Z0-9]{10}).*/\1/p'`. Une seule identité Developer ID Application doit être dans le trousseau : après un renouvellement, supprimer l'ancienne (sinon `publier.sh` refuse). Signées par le Developer ID, les compilations écrivent le nom complet du certificat dans le journal de xcodebuild (« Signing Identity ») : ces journaux restent locaux, ne jamais les recopier dans le dépôt. Au premier codesign, macOS demande l'accès à la clé du certificat : « Toujours autoriser ». Avec une équipe, le runtime renforcé charge `AmaranProtocole.framework` et Sparkle sans lever la validation des bibliothèques.
 
 ## Icône
 

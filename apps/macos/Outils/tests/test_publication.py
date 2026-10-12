@@ -1246,6 +1246,8 @@ class PublicationTests(unittest.TestCase):
                 ('certificate leaf[subject.OU] = ABCDE12345', 'certificate leaf[subject.OU] = <equipe>'),
                 ('certificate leaf[subject.OU] = "ABCDE12345"', 'certificate leaf[subject.OU] = <equipe>'),
                 ('TeamIdentifier=ABCDE12345', 'TeamIdentifier=<equipe>'),
+                ('"teamId": "ABCDE12345"', '"teamId": <equipe>'),
+                ('leaf[subject.OU]=ABCDE12345', 'leaf[subject.OU]=<equipe>'),
                 ('Djoko-cli Code Signing', 'Djoko-cli Code Signing')):
             self.assertEqual(P.masquer_identite(brut), attendu)
 

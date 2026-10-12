@@ -29,14 +29,14 @@ export NOTARISER PROFIL_NOTARISATION
 # Le cliquet du Developer ID : depuis la 1.0.1, une version publiee n'est jamais signee autrement (un retour au
 # certificat auto-signe ramenerait l'alerte « l'app differe » de macOS et le blocage de Gatekeeper). La repetition
 # seule peut signer autrement.
-case " $* " in
-  *" --repetition "*) ;;
-  *)
-    if [ "$IDENTITE_SIGNATURE" != "Developer ID Application" ] || [ "$NOTARISER" != 1 ]; then
-      echo "publier.sh : une version publiee est signee par le Developer ID et notarisee (IDENTITE_SIGNATURE, NOTARISER)" >&2
-      exit 1
-    fi;;
-esac
+repetition=0
+for x in "$@"; do
+  case $x in --repetition|--repetition=*) repetition=1;; esac
+done
+if [ $repetition = 0 ] && { [ "$IDENTITE_SIGNATURE" != "Developer ID Application" ] || [ "$NOTARISER" != 1 ]; }; then
+  echo "publier.sh : une version publiee est signee par le Developer ID et notarisee (IDENTITE_SIGNATURE, NOTARISER)" >&2
+  exit 1
+fi
 DD=${DD:-$HOME/Library/Developer/Xcode/DerivedData/amaran-compagnon-publication}
 # Le numero de compilation compte les commits : un clone superficiel donnerait 1, que l'app prend pour une
 # compilation de travail (jamais de mise a jour). Il faut un clone complet.

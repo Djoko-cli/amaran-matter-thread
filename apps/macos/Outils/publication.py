@@ -519,8 +519,9 @@ def masquer_identite(texte):
     """Le nom legal et l'equipe d'un Developer ID, masques dans ce que l'outil affiche (exigence de signature,
     erreurs de codesign, de spctl ou de notarytool) : ils ne vont que dans la signature (decision du 12/10/2026)."""
     texte = re.sub(r'(%s: )[^\n"]*?( \()[A-Z0-9]{10}(\))' % DEVELOPER_ID, r'\1<titulaire>\2<equipe>\3', texte)
-    texte = re.sub(r'(subject\.OU\] = )"?[A-Z0-9]{10}"?', r'\1<equipe>', texte)
-    return re.sub(r'(\b(?:[Tt]eam ?(?:ID|[Ii]dentifier)|TeamIdentifier)\s*[=:]\s*)"?[A-Z0-9]{10}"?', r'\1<equipe>', texte)
+    texte = re.sub(r'(subject\.OU\] ?= ?)"?[A-Z0-9]{10}"?', r'\1<equipe>', texte)
+    return re.sub(r'(\b(?:[Tt]eam ?[Ii](?:[Dd]|dentifier)|TeamIdentifier)"?\s*[=:]\s*)"?[A-Z0-9]{10}"?', r'\1<equipe>',
+                  texte)
 
 
 def verifier_certificat(o, nom, empreinte, pem=None, der=None, quoi='le certificat de signature'):
@@ -1036,8 +1037,9 @@ def main(argv=None):
         print('refus : %s' % e, file=sys.stderr)
         return 1
     except subprocess.CalledProcessError as e:
-        print(masquer_identite('echec : %s (code %d)\n%s' % (' '.join(map(shlex.quote, e.cmd)), e.returncode,
-                                                             (e.stderr or '')[-2000:])), file=sys.stderr)
+        # Masquer avant de couper : une coupure au milieu d'un nom le laisserait en clair.
+        print(masquer_identite('echec : %s (code %d)\n' % (' '.join(map(shlex.quote, e.cmd)), e.returncode))
+              + masquer_identite(e.stderr or '')[-2000:], file=sys.stderr)
         return 1
     except OSError as e:
         print('echec : %s' % e, file=sys.stderr)
