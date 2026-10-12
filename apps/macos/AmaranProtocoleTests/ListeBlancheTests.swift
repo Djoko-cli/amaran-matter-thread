@@ -155,6 +155,33 @@ struct ListeBlancheTests {
         #expect(!PolitiqueCommandes.attendReenumeration("REDEMARRE"))
     }
 
+    /// Cas limites des barres obliques et des guillemets, avec le decoupage rendu par le vrai
+    /// `esp_console_split_argv` d'ESP-IDF 5.5.4 compile sur le Mac (12/10/2026 ; meme accord
+    /// sur 40 000 lignes tirees au hasard). Une barre en fin de ligne, ou devant un octet
+    /// quelconque, ne contourne pas la confirmation.
+    @Test func casLimitesCommeLePont() {
+        let pont: [(String, [String])] = [
+            (#"redemarre\q"#, ["redemarre"]),
+            (#"redemarre\"#, ["redemarre"]),
+            (#"\redemarre"#, ["edemarre"]),
+            (#""rede"marre"#, ["rede", "marre"]),
+            (#"rede"marre""#, [#"rede"marre""#]),
+            (#"r\"edemarre"#, [#"r"edemarre"#]),
+            (#""redemarre\""#, [#"redemarre""#]),
+            (#"redemarre""#, [#"redemarre""#]),
+            (#"decommission\x"#, ["decommission"]),
+            (#"de\ commission"#, ["de commission"]),
+        ]
+        for (ligne, attendu) in pont {
+            #expect(LigneCommande.argv(ligne) == attendu, "\(ligne)")
+        }
+        for ligne in [#"redemarre\q"#, #"redemarre\"#] {
+            #expect(PolitiqueCommandes.verdictConsole(ligne) == PolitiqueCommandes.verdictConsole("redemarre"), "\(ligne)")
+        }
+        #expect(PolitiqueCommandes.verdictConsole(#"decommission\x"#)
+                == PolitiqueCommandes.verdictConsole("decommission"))
+    }
+
     /// Confirmation de `decommission` : la cle de l'acces par Thread est effacee (10.2).
     @Test func decommissionDitLaCleThreadEffacee() {
         guard case .confirmation(let texte) = PolitiqueCommandes.verdictConsole("decommission") else {
