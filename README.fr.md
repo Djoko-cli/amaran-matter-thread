@@ -190,3 +190,10 @@ du même auteur) : `components/socle`, avec ses tests. Le mode JSON
 copie adaptée de son protocole et de Halo Compagnon.
 
 Projet personnel, sans lien avec Aputure. Il n'ouvre ni ne modifie les lampes.
+
+## Licence
+
+[MIT](LICENSE) : chacun peut utiliser, modifier et vendre ce projet, à condition de garder la mention
+d'auteur et de licence. Le nom et le logo du projet n'en font pas partie.
+
+Le code tiers garde sa propre licence : voir [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

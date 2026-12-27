@@ -192,3 +192,10 @@ by the same author): `components/socle`, with its tests. The JSON mode
 adapted copy of its protocol and of Halo Compagnon.
 
 Personal project, with no connection to Aputure. It neither opens nor modifies the lights.
+
+## License
+
+[MIT](LICENSE): anyone may use, modify and sell this project, provided the copyright and license notice
+is kept. The project's name and logo are not covered.
+
+Third-party code keeps its own license: see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
